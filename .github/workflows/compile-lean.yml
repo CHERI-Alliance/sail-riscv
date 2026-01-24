@@ -74,6 +74,7 @@ jobs:
         run: |
           source ~/.profile
           cd build/model/Lean_RV64D/
+          lake update
           lake build
 
       - name: Save cached .lake directory

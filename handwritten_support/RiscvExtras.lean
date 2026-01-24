@@ -1,5 +1,5 @@
 
-import THE_MODULE_NAME.Sail.Sail
+import Sail.Sail
 import THE_MODULE_NAME.Defs
 
 open Sail
