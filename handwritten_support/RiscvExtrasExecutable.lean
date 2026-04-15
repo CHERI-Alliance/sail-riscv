@@ -143,6 +143,6 @@ def extern_f64roundToInt : BitVec 3 → BitVec 64 → Bool → Unit := λ _ => p
 
 -- Termination of extensionEnabled
 instance : SizeOf extension where
-  sizeOf := extension.toCtorIdx
+  sizeOf := extension.ctorIdx
 
 macro_rules | `(tactic| decreasing_trivial) => `(tactic| decide)
