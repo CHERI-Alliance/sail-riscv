@@ -36,6 +36,42 @@ axiom sys_pmp_count_ok : 0 ≤ sys_pmp_count () ∧ sys_pmp_count () ≤ 64
 axiom sys_pmp_grain : Unit → Nat
 axiom sys_pmp_grain_ok : 0 ≤ sys_pmp_grain () ∧ sys_pmp_grain () ≤ 63
 
+axiom sys_enable_pbmt : Unit → Bool
+axiom sys_writable_stip : Unit → Bool
+axiom sys_mideleg_writable_bits : Unit → BitVec 64
+axiom sys_medeleg_writable_bits : Unit → BitVec 64
+axiom sys_force_countinhibit_bits : Unit → BitVec 32
+axiom sys_xcause_bits : Unit → Nat
+axiom sys_asid_bits : Unit → Nat
+axiom sys_pa_bits : Unit → Nat
+axiom sys_pmp_writable : Unit → BitVec 64
+axiom sys_hpmevent_writable_bits : Unit → BitVec 64
+axiom sys_enable_experimental_extensions : Unit → Bool
+axiom sys_misa_x : Unit → Bool
+axiom sys_xtvec_writable_bits : Unit → BitVec 64
+axiom sys_enable_tlb : Unit → Bool
+axiom sys_maskmax6 : Unit → Nat
+
+axiom plat_nmi_handler : Unit → BitVec 64
+axiom plat_pma_count : Unit → Nat
+axiom plat_pma_address : Nat → BitVec 64
+axiom plat_pma_size : Nat → BitVec 64
+axiom plat_pma_cacheable : Nat → Bool
+axiom plat_pma_coherent : Nat → Bool
+axiom plat_pma_executable : Nat → Bool
+axiom plat_pma_readable : Nat → Bool
+axiom plat_pma_writable : Nat → Bool
+axiom plat_pma_readIdempotent : Nat → Bool
+axiom plat_pma_writeIdempotent : Nat → Bool
+axiom plat_pma_relaxed : Nat → Bool
+axiom plat_pma_misalignmentCausesAccessFault : Nat → Bool
+axiom plat_pma_misalignmentCausesAlignmentFault : Nat → Bool
+axiom plat_pma_atomicSupport_int : Nat → Nat
+axiom plat_pma_reservability_int : Nat → Nat
+axiom plat_pma_taggable : Nat → Bool
+axiom plat_pma_taggableAccessFaults : Nat → Bool
+axiom plat_pma_supportsCboZero : Nat → Bool
+
 section defs
 
 variable [Arch]
@@ -71,6 +107,12 @@ axiom cancel_reservation : Unit → SailM Unit
 axiom valid_reservation : Unit → Bool
 
 axiom get_16_random_bits : Unit → SailM (BitVec 16)
+
+-- CHERI tag memory externs
+def mem_tag_write_callback (_ : BitVec 64) (_ : Bool) : Unit := ()
+def mem_tag_read_callback (_ : BitVec 64) (_ : Bool) : Unit := ()
+axiom write_tag_bool : BitVec 64 → Bool → SailM Unit
+axiom read_tag_bool : BitVec 64 → SailM Bool
 
 end Effectful
 
