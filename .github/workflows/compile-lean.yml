@@ -7,7 +7,6 @@ env:
 
 jobs:
   build:
-    if: github.repository == 'riscv/sail-riscv'
     strategy:
       matrix:
         version: [5.2.1]
@@ -21,7 +20,7 @@ jobs:
       - name: System dependencies (ubuntu)
         if: startsWith(matrix.os, 'ubuntu')
         run: |
-          sudo apt install build-essential libgmp-dev z3 cvc4 opam
+          sudo apt install -y build-essential libgmp-dev z3 cvc4 opam ninja-build
 
       - name: Restore cached opam
         id: cache-opam-restore
@@ -38,7 +37,8 @@ jobs:
 
       - name: Install Sail
         run: |
-          git clone https://github.com/rems-project/sail.git
+          # TODO: switch back to rems-project/sail once Lean backend fixes are merged
+          git clone --branch fix-lean-shadowing-and-split-order https://github.com/arichardson/sail.git
           eval $(opam env)
           (cd sail; opam install sail --deps-only --yes)
           (cd sail; make install)
