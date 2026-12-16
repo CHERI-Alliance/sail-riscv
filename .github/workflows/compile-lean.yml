@@ -7,7 +7,6 @@ env:
 
 jobs:
   build:
-    if: github.repository == 'riscv/sail-riscv'
     strategy:
       matrix:
         version: [5.2.1]
@@ -21,7 +20,7 @@ jobs:
       - name: System dependencies (ubuntu)
         if: startsWith(matrix.os, 'ubuntu')
         run: |
-          sudo apt install build-essential libgmp-dev z3 cvc4 opam
+          sudo apt install -y build-essential libgmp-dev z3 cvc4 opam ninja-build
 
       - name: Restore cached opam
         id: cache-opam-restore
@@ -38,7 +37,8 @@ jobs:
 
       - name: Install Sail
         run: |
-          git clone https://github.com/rems-project/sail.git
+          # TODO: switch back to rems-project/sail once Lean backend fixes are merged
+          git clone --branch fix-lean-shadowing-and-split-order https://github.com/arichardson/sail.git
           eval $(opam env)
           (cd sail; opam install sail --deps-only --yes)
           (cd sail; make install)
@@ -52,8 +52,8 @@ jobs:
 
       - name: Install Lean
         run: |
-          wget -q https://raw.githubusercontent.com/leanprover-community/mathlib4/master/scripts/install_debian.sh
-          bash install_debian.sh ; rm -f install_debian.sh
+          curl -sSf https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh | sh -s -- -y --default-toolchain none
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
 
       - name: Build the Sail RISCV Model for Lean
         run: |
@@ -72,8 +72,8 @@ jobs:
 
       - name: Use Lean to build the model and report errors
         run: |
-          source ~/.profile
           cd build/model/Lean_RV64D/
+          lake update
           lake build
 
       - name: Save cached .lake directory

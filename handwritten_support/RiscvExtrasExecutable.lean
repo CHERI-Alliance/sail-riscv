@@ -3,6 +3,8 @@ import THE_MODULE_NAME.Sail.Sail
 import THE_MODULE_NAME.Defs
 
 open Sail
+open ConcurrencyInterfaceV1
+open THE_MODULE_NAME
 
 def print_bits (_ : String) (_ : BitVec n) : Unit := ()
 def print_string (_ : String) (_ : String) : Unit := ()
@@ -143,6 +145,6 @@ def extern_f64roundToInt : BitVec 3 → BitVec 64 → Bool → Unit := λ _ => p
 
 -- Termination of extensionEnabled
 instance : SizeOf extension where
-  sizeOf := extension.toCtorIdx
+  sizeOf := extension.ctorIdx
 
 macro_rules | `(tactic| decreasing_trivial) => `(tactic| decide)
